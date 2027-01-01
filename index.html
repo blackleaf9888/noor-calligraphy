@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Calligraphy — Luxury Islamic Calligraphy Gallery &amp; Store</title>
+  <meta name="description" content="Discover handcrafted Islamic calligraphy artworks in gold leaf, Thuluth, Kufic, and modern canvas styles at Noor Calligraphy." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">نُور</div>
+        <div class="brand-text">
+          <span class="brand-name">Noor Calligraphy</span>
+          <span class="brand-tagline">Sacred Art &amp; Gold Leaf</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+          <h1 class="hero-title">
+            Timeless <span>Islamic Calligraphy</span> Crafted in Gold &amp; Soul
+          </h1>
+          <p class="hero-desc">
+            Elevate your home and sanctuary with museum-grade Quranic verses, Asma-ul-Husna,
+            and bespoke Arabic calligraphy hand-finished with archival inks and 24K gold leaf accents.
+          </p>
+          <div class="hero-cta">
+            <a href="shop.html" class="btn btn-gold">Shop Now</a>
+            <a href="#categories" class="btn btn-outline">Explore Categories</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Handcrafted Art</span>
+            </div>
+            <div class="stat-item">
+              <strong>24K</strong>
+              <span>Gold Leaf Finishes</span>
+            </div>
+            <div class="stat-item">
+              <strong>Nationwide</strong>
+              <span>Insured Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="calligraphy-frame">
+            <div class="frame-arabic-main">نُورٌ عَلَىٰ نُورٍ</div>
+            <div class="frame-arabic-sub">يَهْدِي اللَّهُ لِنُورِهِ مَن يَشَاءُ</div>
+            <p class="frame-caption">&ldquo;Light upon light. Allah guides to His light whom He wills.&rdquo;</p>
+            <span class="frame-badge">Surah An-Nur &bull; 24:35</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section section-alt" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated Collections</span>
+          <h2 class="section-title">Explore by <span>Category</span></h2>
+          <p class="section-subtitle">Select a sacred script or collection to browse available artworks.</p>
+        </div>
+        <div class="categories-grid" id="homeCategoriesGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Calligraphy Section -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Signature Pieces</span>
+          <h2 class="section-title">Featured <span>Calligraphy</span></h2>
+          <p class="section-subtitle">Handpicked masterpieces showcasing classical proportion and luminous detail.</p>
+        </div>
+        <div id="firebaseNoticeHome"></div>
+        <div class="products-grid" id="featuredProductsGrid">
+          <div class="loading-state">Loading featured calligraphy...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Artwork Section -->
+    <section class="section section-alt" id="latest">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Fresh From The Studio</span>
+          <h2 class="section-title">Latest <span>Artwork</span></h2>
+          <p class="section-subtitle">Newly released canvases and framed pieces ready for your space.</p>
+        </div>
+        <div class="products-grid" id="latestProductsGrid">
+          <div class="loading-state">Loading latest artwork...</div>
+        </div>
+        <div style="text-align: center; margin-top: 42px;">
+          <a href="shop.html" class="btn btn-outline">View All Artworks</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 10px;">Our Heritage</span>
+          <h2 class="section-title">Where Sacred Script Meets <span>Modern Luxury</span></h2>
+          <p style="color: var(--cream-soft); margin-bottom: 18px;">
+            At Noor Calligraphy, every stroke is measured with traditional qalam discipline and presented
+            in a contemporary luxury palette of deep obsidian, warm cream, and burnished gold.
+          </p>
+          <p style="color: var(--text-muted);">
+            Whether you are commissioning a family heirloom, gifting a newlywed home, or curating a tranquil
+            prayer corner, our pieces are built to endure for generations.
+          </p>
+          <ul class="about-list">
+            <li><span>&#10022;</span> Archival museum-grade canvas and fade-resistant metallic pigments</li>
+            <li><span>&#10022;</span> Authentic Thuluth, Diwani, Naskh, and geometric Kufic compositions</li>
+            <li><span>&#10022;</span> Secure protective packaging with Cash on Delivery across Pakistan</li>
+          </ul>
+        </div>
+        <div class="about-panel">
+          <p class="arabic-accent" style="margin-bottom: 12px;">إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ</p>
+          <h3 style="font-family: var(--font-display); color: var(--cream); margin-bottom: 12px;">
+            Crafted with Reverence &amp; Precision
+          </h3>
+          <p style="color: var(--cream-soft); font-size: 0.95rem;">
+            &ldquo;Indeed, Allah is Beautiful and loves beauty.&rdquo; Every artwork undergoes quality inspection,
+            moisture-sealed framing, and corner-protected dispatch before leaving our studio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Collector Testimonials</span>
+          <h2 class="section-title">Customer <span>Reviews</span></h2>
+          <p class="section-subtitle">Words from collectors who welcomed Noor Calligraphy into their homes.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              &ldquo;The Ayatul Kursi gold leaf canvas completely transformed our living room. The texture and shimmer under warm lighting are breathtaking.&rdquo;
+            </p>
+            <div class="review-author">Ayesha Siddiqui</div>
+            <div class="review-city">Lahore</div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              &ldquo;Ordered a custom Kufic piece for my parents&rsquo; anniversary. Packaging was rock-solid and WhatsApp order updates were super prompt.&rdquo;
+            </p>
+            <div class="review-author">Hamza Tariq</div>
+            <div class="review-city">Islamabad</div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              &ldquo;True gallery quality. You can feel the care and precision in every letter of the Thuluth script. Worth every rupee.&rdquo;
+            </p>
+            <div class="review-author">Zainab Mahmood</div>
+            <div class="review-city">Karachi</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Contact <span>Our Studio</span></h2>
+          <p class="section-subtitle">Questions about sizing, custom verses, or delivery? Reach out anytime.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 style="font-family: var(--font-display); color: var(--gold-light); margin-bottom: 22px;">Studio Details</h3>
+            <div class="contact-item">
+              <div>
+                <strong>WhatsApp &amp; Phone</strong>
+                <p>+92 300 1234567</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <strong>Email</strong>
+                <p>studio@noorcalligraphy.pk</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div>
+                <strong>Delivery</strong>
+                <p>Nationwide Cash on Delivery (3&ndash;5 Business Days)</p>
+              </div>
+            </div>
+            <a id="directWhatsAppBtn" href="#" target="_blank" rel="noopener" class="btn btn-gold" style="width: 100%; margin-top: 10px;">
+              Message on WhatsApp
+            </a>
+          </div>
+
+          <form class="contact-form-card" id="contactForm">
+            <div class="form-group">
+              <label class="form-label" for="contactName">Your Name</label>
+              <input class="form-control" type="text" id="contactName" required placeholder="e.g. Bilal Ahmed" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactPhone">Phone / WhatsApp</label>
+              <input class="form-control" type="tel" id="contactPhone" required placeholder="e.g. 0300-1234567" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contactMessage">Message or Custom Request</label>
+              <textarea class="form-control" id="contactMessage" required placeholder="Tell us which artwork or custom verse you are interested in..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-outline" style="width: 100%;">Send via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+      <div class="modal-product-grid" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 14px;">
+            <div class="brand-emblem">نُور</div>
+            <div class="brand-text">
+              <span class="brand-name">Noor Calligraphy</span>
+              <span class="brand-tagline">Sacred Art &amp; Gold Leaf</span>
+            </div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">
+            Luxury Islamic calligraphy artworks crafted with devotion, bringing serenity and timeless elegance to modern interiors.
+          </p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All Artworks</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Store &amp; Admin</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=Ayat%20%26%20Quranic">Ayat &amp; Quranic</a></li>
+            <li><a href="shop.html?category=Asma-ul-Husna">Asma-ul-Husna</a></li>
+            <li><a href="shop.html?category=Gold%20Leaf%20Canvas">Gold Leaf Canvas</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Noor Calligraphy. All rights reserved.</span>
+        <span>Cash on Delivery &amp; WhatsApp Order Support</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
