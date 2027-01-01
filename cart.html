@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart &amp; Checkout — Noor Calligraphy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="cart">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">نُور</div>
+        <div class="brand-text">
+          <span class="brand-name">Noor Calligraphy</span>
+          <span class="brand-tagline">Sacred Art &amp; Gold Leaf</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Your Selection</span>
+        <h1 class="section-title">Shopping <span>Cart</span> &amp; Checkout</h1>
+        <p class="section-subtitle">Review your chosen calligraphy pieces and complete your delivery details.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 44px;">
+      <div class="container">
+        <div id="firebaseNoticeCart"></div>
+
+        <div class="cart-layout">
+          <!-- Left: Cart Items -->
+          <div class="cart-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--cream);">
+                Selected Artworks
+              </h2>
+              <button class="btn btn-dark btn-sm" id="clearCartBtn" type="button">Clear Cart</button>
+            </div>
+            <div id="cartItemsContainer"></div>
+          </div>
+
+          <!-- Right: Order Summary & Checkout Form -->
+          <div class="summary-panel">
+            <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: var(--gold-light); margin-bottom: 18px;">
+              Order Summary
+            </h2>
+
+            <div class="summary-row">
+              <span>Items</span>
+              <span id="summaryItemCount">0</span>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">PKR 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Packaging &amp; Delivery</span>
+              <span style="color: var(--success);">Free</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <span id="summaryTotal">PKR 0</span>
+            </div>
+
+            <button type="button" class="btn btn-gold" id="proceedCheckoutBtn" style="width: 100%; margin-top: 20px;">
+              Proceed to Checkout
+            </button>
+
+            <!-- Checkout Form -->
+            <form id="checkoutForm" style="display: none; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-subtle);">
+              <h3 style="font-family: var(--font-display); color: var(--cream); font-size: 1.15rem; margin-bottom: 16px;">
+                Delivery &amp; Payment Details
+              </h3>
+
+              <div class="form-group">
+                <label class="form-label" for="customerName">Customer Full Name *</label>
+                <input class="form-control" type="text" id="customerName" required placeholder="e.g. Muhammad Usman" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customerPhone">Phone Number *</label>
+                <input class="form-control" type="tel" id="customerPhone" required placeholder="e.g. 0300-1234567" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customerWhatsapp">WhatsApp Number *</label>
+                <input class="form-control" type="tel" id="customerWhatsapp" required placeholder="e.g. 0300-1234567" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customerCity">City *</label>
+                <input class="form-control" type="text" id="customerCity" required placeholder="e.g. Lahore, Karachi, Islamabad" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="customerAddress">Complete Delivery Address *</label>
+                <textarea class="form-control" id="customerAddress" required placeholder="House #, Street, Sector/Block, Landmark..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="orderNotes">Order Details / Framing Notes (Optional)</label>
+                <textarea class="form-control" id="orderNotes" style="min-height: 70px;" placeholder="Any special delivery instructions or custom note..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Payment Method *</span>
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                    <div>
+                      <strong style="display: block; color: var(--cream);">Cash on Delivery (COD)</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">Pay in cash when your artwork arrives.</span>
+                    </div>
+                  </label>
+                  <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="WhatsApp Order Confirmation" />
+                    <div>
+                      <strong style="display: block; color: var(--cream);">WhatsApp Order Confirmation</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">Confirm order &amp; coordinate directly on WhatsApp.</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-gold" id="placeOrderBtn" style="width: 100%;">
+                Place Order (<span id="checkoutTotalBtn">PKR 0</span>)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-backdrop" id="orderConfirmModal" aria-hidden="true">
+    <div class="modal-card" style="max-width: 560px; padding: 36px; text-align: center;">
+      <button class="modal-close" id="closeOrderModal" aria-label="Close modal">&times;</button>
+      <p class="arabic-accent" style="margin-bottom: 8px;">جَزَاكَ اللَّهُ خَيْرًا</p>
+      <h2 style="font-family: var(--font-display); color: var(--gold-light); margin-bottom: 10px;">
+        Order Placed Successfully!
+      </h2>
+      <p style="color: var(--cream-soft); margin-bottom: 18px;" id="orderConfirmText"></p>
+      <div id="orderConfirmDetails" style="background: var(--bg-primary); border: 1px solid var(--border-gold); border-radius: var(--radius-sm); padding: 16px; text-align: left; margin-bottom: 22px; font-size: 0.9rem;"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener" class="btn btn-gold">
+          Confirm on WhatsApp
+        </a>
+        <a href="shop.html" class="btn btn-outline">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; <span id="currentYear"></span> Noor Calligraphy. All rights reserved.</span>
+        <span><a href="admin.html" style="color: var(--gold);">Admin Dashboard</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
