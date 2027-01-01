@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Calligraphy — Noor Calligraphy</title>
+  <meta name="description" content="Browse all Islamic calligraphy artworks, filter by script or category, and order online with Cash on Delivery." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="shop">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-emblem">نُور</div>
+        <div class="brand-text">
+          <span class="brand-name">Noor Calligraphy</span>
+          <span class="brand-tagline">Sacred Art &amp; Gold Leaf</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-eyebrow">Complete Gallery</span>
+        <h1 class="section-title">The <span>Calligraphy</span> Collection</h1>
+        <p class="section-subtitle">Explore every available artwork, filter by category, or search for your favorite verse.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 44px;">
+      <div class="container">
+        <div id="firebaseNoticeShop"></div>
+
+        <!-- Search, Category & Price Sorting Toolbar -->
+        <div class="shop-toolbar">
+          <div>
+            <label class="form-label" for="searchInput">Search Artwork</label>
+            <input type="search" id="searchInput" class="form-control" placeholder="Search by title, verse, or description..." />
+          </div>
+          <div>
+            <label class="form-label" for="categorySelect">Category</label>
+            <select id="categorySelect" class="form-control">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="sortSelect">Sort By</label>
+            <select id="sortSelect" class="form-control">
+              <option value="newest">Newest First</option>
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Category Pills -->
+        <div class="category-pills" id="categoryPills"></div>
+
+        <!-- Results Count -->
+        <p id="resultsCount" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;"></p>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="shopProductsGrid">
+          <div class="loading-state">Loading artworks from gallery...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+      <div class="modal-product-grid" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 14px;">
+            <div class="brand-emblem">نُور</div>
+            <div class="brand-text">
+              <span class="brand-name">Noor Calligraphy</span>
+              <span class="brand-tagline">Sacred Art &amp; Gold Leaf</span>
+            </div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 340px;">
+            Handcrafted Islamic calligraphy artworks delivered safely across Pakistan.
+          </p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Management</h4>
+          <ul class="footer-links">
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Noor Calligraphy. All rights reserved.</span>
+        <span>Prices in Pakistani Rupees (PKR)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
