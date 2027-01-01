@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Noor Calligraphy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <section class="admin-auth-wrapper" id="adminLoginView">
+    <div class="admin-login-card">
+      <div class="brand-logo" style="justify-content: center; margin-bottom: 20px;">
+        <div class="brand-emblem">نُور</div>
+        <div class="brand-text">
+          <span class="brand-name">Noor Calligraphy</span>
+          <span class="brand-tagline">Admin Portal</span>
+        </div>
+      </div>
+
+      <h1 style="font-family: var(--font-display); font-size: 1.5rem; text-align: center; margin-bottom: 8px;">
+        Studio Sign In
+      </h1>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 24px;">
+        Sign in with your authorized Firebase Admin email and password.
+      </p>
+
+      <div id="adminConfigNotice"></div>
+      <div id="loginError" class="admin-alert admin-alert-error" style="display: none;"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Admin Email</label>
+          <input class="form-control" type="email" id="adminEmail" required placeholder="admin@noorcalligraphy.pk" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input class="form-control" type="password" id="adminPassword" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-gold" id="loginSubmitBtn" style="width: 100%; margin-top: 6px;">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 22px;">
+        <a href="index.html" style="color: var(--gold); font-size: 0.86rem;">&larr; Back to Public Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Dashboard View -->
+  <div id="adminDashboardView" style="display: none; min-height: 100vh; flex-direction: column;">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-emblem">نُور</div>
+          <div class="brand-text">
+            <span class="brand-name">Noor Calligraphy</span>
+            <span class="brand-tagline">Admin Dashboard</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <span id="adminUserEmail" class="admin-user-pill"></span>
+          <a href="shop.html" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View Live Shop</a>
+          <button type="button" class="btn btn-dark btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Stats Row -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <span>Total Artworks</span>
+          <strong id="statTotalProducts">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span>Featured Pieces</span>
+          <strong id="statFeaturedProducts">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span>Sold Out</span>
+          <strong id="statSoldOutProducts">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span>Total Orders</span>
+          <strong id="statTotalOrders">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span>Pending Orders</span>
+          <strong id="statPendingOrders">0</strong>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="productsTab">Artworks &amp; Inventory</button>
+        <button type="button" class="admin-tab-btn" data-tab="addProductTab" id="addEditTabBtn">+ Add New Artwork</button>
+        <button type="button" class="admin-tab-btn" data-tab="ordersTab">Customer Orders</button>
+      </div>
+
+      <!-- Tab 1: Products List -->
+      <section class="admin-tab-panel active" id="productsTab">
+        <div class="admin-panel-header">
+          <h2>Uploaded Calligraphy Artworks</h2>
+          <button type="button" class="btn btn-gold btn-sm" id="goToAddProductBtn">+ Upload New Artwork</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Artwork</th>
+                <th>Category</th>
+                <th>Price (PKR)</th>
+                <th>Featured</th>
+                <th>Stock Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody">
+              <tr><td colspan="6" style="text-align: center; padding: 32px;">Loading artworks...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 2: Add / Edit Product -->
+      <section class="admin-tab-panel" id="addProductTab">
+        <div class="admin-panel-header">
+          <h2 id="productFormTitle">Add New Calligraphy Artwork</h2>
+          <button type="button" class="btn btn-dark btn-sm" id="cancelEditBtn" style="display: none;">Cancel Edit</button>
+        </div>
+
+        <form id="productForm" class="admin-form-grid">
+          <input type="hidden" id="editProductId" value="" />
+          <input type="hidden" id="existingImageUrl" value="" />
+          <input type="hidden" id="existingImagePath" value="" />
+
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="productName">Product Name *</label>
+              <input class="form-control" type="text" id="productName" required placeholder="e.g. Ayatul Kursi Gold Leaf Canvas" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="productCategory">Category *</label>
+              <select class="form-control" id="productCategory" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="productPrice">Price (PKR) *</label>
+              <input class="form-control" type="number" id="productPrice" min="1" step="1" required placeholder="e.g. 18500" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="productDescription">Description *</label>
+              <textarea class="form-control" id="productDescription" required placeholder="Include dimensions, script style (Thuluth/Kufic), medium, and framing details..."></textarea>
+            </div>
+
+            <div class="admin-checkboxes">
+              <label class="checkbox-pill">
+                <input type="checkbox" id="productFeatured" />
+                <span>Mark as Featured</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" id="productSoldOut" />
+                <span>Mark as Sold Out</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="productImageFile">Artwork Image (Upload from Computer) <span id="imageReqMark">*</span></label>
+              <div class="upload-box" id="uploadDropzone">
+                <input type="file" id="productImageFile" accept="image/*" />
+                <img id="imagePreview" class="image-preview" alt="Artwork Preview" style="display: none;" />
+                <div id="uploadPlaceholder">
+                  <p style="color: var(--gold-light); font-weight: 600;">Click to select an artwork image</p>
+                  <p style="color: var(--text-muted); font-size: 0.82rem;">PNG, JPG, WEBP up to 10 MB</p>
+                </div>
+              </div>
+              <div class="upload-progress-wrap" id="uploadProgressWrap" style="display: none;">
+                <div class="upload-progress-bar" id="uploadProgressBar"></div>
+              </div>
+              <p id="uploadStatusText" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;"></p>
+            </div>
+
+            <button type="submit" class="btn btn-gold" id="saveProductBtn" style="width: 100%; margin-top: 12px;">
+              Save &amp; Publish Artwork
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 3: Customer Orders -->
+      <section class="admin-tab-panel" id="ordersTab">
+        <div class="admin-panel-header">
+          <h2>Customer Orders</h2>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <label for="orderStatusFilter" class="form-label" style="margin: 0;">Filter:</label>
+            <select id="orderStatusFilter" class="form-control" style="width: auto; padding: 8px 12px;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="adminOrdersList" class="orders-grid">
+          <div class="loading-state">Loading customer orders...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
